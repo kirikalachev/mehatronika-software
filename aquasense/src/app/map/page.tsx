@@ -7,7 +7,7 @@ const MapView = dynamic(() => import("@/components/MapView"), {
   ssr: false,
   loading: () => (
     <div className="h-[500px] rounded-xl border border-card-border bg-card flex items-center justify-center text-muted">
-      Loading map...
+      Зареждане на картата...
     </div>
   ),
 })
@@ -16,9 +16,9 @@ export default function MapPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">Map View</h1>
+        <h1 className="text-2xl font-bold text-foreground">Карта</h1>
         <p className="text-sm text-muted mt-1">
-          ROV positions and sensor readings across the Black Sea
+          Позиции на ROV и сензорни данни в Черно море
         </p>
       </div>
 
@@ -26,7 +26,7 @@ export default function MapPage() {
 
       <div className="rounded-xl border border-card-border bg-card p-4">
         <h3 className="text-sm font-semibold text-muted uppercase tracking-wider mb-3">
-          Legend
+          Легенда
         </h3>
         <div className="flex flex-wrap gap-6 text-sm">
           <div className="flex items-center gap-2">
@@ -43,7 +43,7 @@ export default function MapPage() {
           </div>
           <div className="flex items-center gap-2">
             <span className="inline-block h-3 w-3 rounded-full bg-white border-2 border-white shadow-[0_0_8px_#00d4aa88]" />
-            <span className="text-muted">Active ROV</span>
+            <span className="text-muted">Активен ROV</span>
           </div>
         </div>
       </div>

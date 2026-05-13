@@ -18,7 +18,7 @@ export default function LiveFeed({ readings }: LiveFeedProps) {
   return (
     <div className="rounded-xl border border-card-border bg-card p-4">
       <h3 className="mb-3 text-sm font-semibold text-muted uppercase tracking-wider">
-        Live Feed
+        На живо
       </h3>
       <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
         {sorted.map((r) => (

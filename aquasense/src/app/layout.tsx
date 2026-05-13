@@ -3,9 +3,9 @@ import "./globals.css"
 import Navbar from "@/components/Navbar"
 
 export const metadata: Metadata = {
-  title: "AquaSense — Black Sea Monitoring",
+  title: "AquaSense — Мониторинг на Черно море",
   description:
-    "Real-time environmental monitoring dashboard for Black Sea underwater ROV data",
+    "Табло за мониторинг на околната среда с данни от подводни ROV в Черно море",
 }
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="bg" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Navbar />
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">

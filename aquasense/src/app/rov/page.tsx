@@ -9,9 +9,9 @@ export default function ROVPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">ROV Status</h1>
+        <h1 className="text-2xl font-bold text-foreground">Състояние на ROV</h1>
         <p className="text-sm text-muted mt-1">
-          Monitor and manage underwater robots
+          Наблюдение и управление на подводни роботи
         </p>
       </div>
 

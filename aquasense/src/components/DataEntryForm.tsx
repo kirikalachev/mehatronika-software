@@ -5,18 +5,18 @@ import type { FormEvent } from "react"
 export default function DataEntryForm() {
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
-    alert("Reading submitted (demo mode)")
+    alert("Измерването е изпратено (демо режим)")
   }
 
   return (
     <div className="rounded-xl border border-card-border bg-card p-5">
       <h3 className="text-sm font-semibold text-muted uppercase tracking-wider mb-4">
-        Manual Data Entry
+        Ръчно въвеждане
       </h3>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-muted mb-1">Robot</label>
+            <label className="block text-xs text-muted mb-1">Робот</label>
             <select className="w-full rounded-lg border border-card-border bg-surface px-3 py-2 text-sm text-foreground outline-none focus:border-accent">
               <option>ROV-1</option>
               <option>ROV-2</option>
@@ -24,7 +24,7 @@ export default function DataEntryForm() {
             </select>
           </div>
           <div>
-            <label className="block text-xs text-muted mb-1">Depth (m)</label>
+            <label className="block text-xs text-muted mb-1">Дълбочина (m)</label>
             <input
               type="number"
               step="0.1"
@@ -36,7 +36,7 @@ export default function DataEntryForm() {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="block text-xs text-muted mb-1">
-              Temperature (°C)
+              Температура (°C)
             </label>
             <input
               type="number"
@@ -58,7 +58,7 @@ export default function DataEntryForm() {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="block text-xs text-muted mb-1">
-              Dissolved O₂ (mg/L)
+              Разтворен O₂ (mg/L)
             </label>
             <input
               type="number"
@@ -69,7 +69,7 @@ export default function DataEntryForm() {
           </div>
           <div>
             <label className="block text-xs text-muted mb-1">
-              Turbidity (NTU)
+              Мътност (NTU)
             </label>
             <input
               type="number"
@@ -81,7 +81,7 @@ export default function DataEntryForm() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-muted mb-1">Latitude</label>
+            <label className="block text-xs text-muted mb-1">Геогр. ширина</label>
             <input
               type="number"
               step="0.0001"
@@ -90,7 +90,7 @@ export default function DataEntryForm() {
             />
           </div>
           <div>
-            <label className="block text-xs text-muted mb-1">Longitude</label>
+            <label className="block text-xs text-muted mb-1">Геогр. дължина</label>
             <input
               type="number"
               step="0.0001"
@@ -103,7 +103,7 @@ export default function DataEntryForm() {
           type="submit"
           className="w-full rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-background transition-all hover:bg-accent/90"
         >
-          Submit Reading
+          Изпрати
         </button>
       </form>
     </div>

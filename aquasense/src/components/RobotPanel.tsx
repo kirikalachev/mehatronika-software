@@ -34,8 +34,8 @@ export default function RobotPanel({ robot, latestReading }: Props) {
               <span
                 className={`inline-block h-2 w-2 rounded-full ${statusColor[robot.status]}`}
               />
-              <span className="text-xs text-muted capitalize">
-                {robot.status}
+              <span className="text-xs text-muted">
+                {robot.status === "online" ? "онлайн" : robot.status === "idle" ? "неактивен" : robot.status === "offline" ? "офлайн" : "грешка"}
               </span>
             </div>
           </div>
@@ -47,23 +47,23 @@ export default function RobotPanel({ robot, latestReading }: Props) {
 
       <div className="grid grid-cols-2 gap-3 mb-4 text-sm">
         <div>
-          <span className="text-muted text-xs">Last ping</span>
+          <span className="text-muted text-xs">Последен сигнал</span>
           <p className="text-foreground font-medium">
             {formatTime(robot.lastPing)}
           </p>
         </div>
         <div>
-          <span className="text-muted text-xs">Depth</span>
+          <span className="text-muted text-xs">Дълбочина</span>
           <p className="text-foreground font-medium">{robot.currentDepth}m</p>
         </div>
         <div>
-          <span className="text-muted text-xs">Readings</span>
+          <span className="text-muted text-xs">Измервания</span>
           <p className="text-foreground font-medium">
             {robot.totalReadings}
           </p>
         </div>
         <div>
-          <span className="text-muted text-xs">Battery</span>
+          <span className="text-muted text-xs">Батерия</span>
           <p className={`font-medium ${batteryColor}`}>{robot.battery}%</p>
         </div>
       </div>
@@ -71,11 +71,11 @@ export default function RobotPanel({ robot, latestReading }: Props) {
       {latestReading && (
         <div className="border-t border-card-border pt-3 mt-1">
           <p className="text-xs text-muted mb-2 uppercase tracking-wider">
-            Latest Reading
+            Последно измерване
           </p>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
             <div className="flex justify-between">
-              <span className="text-muted">Temp</span>
+              <span className="text-muted">Темп</span>
               <span className="text-foreground font-medium">
                 {latestReading.temperature}°C
               </span>
@@ -93,7 +93,7 @@ export default function RobotPanel({ robot, latestReading }: Props) {
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted">Turb</span>
+              <span className="text-muted">Мътн</span>
               <span className="text-foreground font-medium">
                 {latestReading.turbidity} NTU
               </span>

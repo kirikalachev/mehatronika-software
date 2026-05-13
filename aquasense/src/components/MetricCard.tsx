@@ -60,7 +60,7 @@ export default function MetricCard({
           >
             {trendIcon}
           </span>
-          <span className="text-xs text-muted">Last 24h</span>
+          <span className="text-xs text-muted">Последни 24ч</span>
         </div>
       )}
     </motion.div>

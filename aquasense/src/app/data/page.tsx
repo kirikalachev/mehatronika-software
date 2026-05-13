@@ -15,11 +15,11 @@ type ParamKey = keyof Pick<
 >
 
 const params: { key: ParamKey; label: string; color: string }[] = [
-  { key: "temperature", label: "Temperature", color: "#00d4aa" },
+  { key: "temperature", label: "Температура", color: "#00d4aa" },
   { key: "pH", label: "pH", color: "#3b82f6" },
-  { key: "dissolvedOxygen", label: "Dissolved Oxygen", color: "#8b5cf6" },
-  { key: "turbidity", label: "Turbidity", color: "#f59e0b" },
-  { key: "salinity", label: "Salinity", color: "#ec4899" },
+  { key: "dissolvedOxygen", label: "Разтворен O₂", color: "#8b5cf6" },
+  { key: "turbidity", label: "Мътност", color: "#f59e0b" },
+  { key: "salinity", label: "Соленост", color: "#ec4899" },
 ]
 
 const robotIds = ["rov-1", "rov-2", "rov-3"]
@@ -33,10 +33,10 @@ function Stats({ readings, label }: { readings: SensorReading[]; label: string }
 
   return (
     <div className="text-sm">
-      <p><span className="text-muted">Min: </span><span className="font-medium text-foreground">{min.toFixed(2)}</span></p>
-      <p><span className="text-muted">Max: </span><span className="font-medium text-foreground">{max.toFixed(2)}</span></p>
-      <p><span className="text-muted">Mean: </span><span className="font-medium text-foreground">{mean.toFixed(2)}</span></p>
-      <p><span className="text-muted">Count: </span><span className="font-medium text-foreground">{values.length}</span></p>
+      <p><span className="text-muted">Мин: </span><span className="font-medium text-foreground">{min.toFixed(2)}</span></p>
+      <p><span className="text-muted">Макс: </span><span className="font-medium text-foreground">{max.toFixed(2)}</span></p>
+      <p><span className="text-muted">Средно: </span><span className="font-medium text-foreground">{mean.toFixed(2)}</span></p>
+      <p><span className="text-muted">Брой: </span><span className="font-medium text-foreground">{values.length}</span></p>
     </div>
   )
 }
@@ -60,9 +60,9 @@ export default function DataPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">Data Analytics</h1>
+        <h1 className="text-2xl font-bold text-foreground">Анализ на данни</h1>
         <p className="text-sm text-muted mt-1">
-          Detailed sensor data analysis and comparison
+          Детайлен анализ и сравнение на сензорни данни
         </p>
       </div>
 
@@ -83,7 +83,7 @@ export default function DataPage() {
           onChange={(e) => setSelectedRobot(e.target.value)}
           className="rounded-lg border border-card-border bg-card px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
         >
-          <option value="all">All Robots</option>
+          <option value="all">Всички роботи</option>
           {robotIds.map((id) => (
             <option key={id} value={id}>
               {id.toUpperCase()}
@@ -94,7 +94,7 @@ export default function DataPage() {
 
       <div className="rounded-xl border border-card-border bg-card p-5">
         <h3 className="text-sm font-semibold text-muted uppercase tracking-wider mb-4">
-          {params.find((p) => p.key === selectedParam)?.label} Over Time
+          {params.find((p) => p.key === selectedParam)?.label} във времето
         </h3>
         <SensorChart
           readings={filtered}
@@ -140,18 +140,18 @@ export default function DataPage() {
 
       <div className="rounded-xl border border-card-border bg-card p-4">
         <h3 className="text-sm font-semibold text-muted uppercase tracking-wider mb-3">
-          Recent Readings
+          Последни измервания
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-card-border text-muted">
-                <th className="text-left py-2 pr-4 font-medium">Time</th>
-                <th className="text-left py-2 pr-4 font-medium">Robot</th>
-                <th className="text-right py-2 pr-4 font-medium">Temp</th>
+                <th className="text-left py-2 pr-4 font-medium">Час</th>
+                <th className="text-left py-2 pr-4 font-medium">Робот</th>
+                <th className="text-right py-2 pr-4 font-medium">Темп</th>
                 <th className="text-right py-2 pr-4 font-medium">pH</th>
                 <th className="text-right py-2 pr-4 font-medium">O₂</th>
-                <th className="text-right py-2 font-medium">Turb</th>
+                <th className="text-right py-2 font-medium">Мътн</th>
               </tr>
             </thead>
             <tbody>

@@ -11,15 +11,15 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
+        <h1 className="text-2xl font-bold text-foreground">Табло</h1>
         <p className="text-sm text-muted mt-1">
-          Live environmental conditions from the Black Sea
+          Актуални екологични данни от Черно море
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
         <MetricCard
-          label="Temperature"
+          label="Температура"
           value={latest.temperature}
           unit="°C"
           icon="🌡️"
@@ -34,7 +34,7 @@ export default function DashboardPage() {
           trend="stable"
         />
         <MetricCard
-          label="Dissolved O₂"
+          label="Разтворен O₂"
           value={latest.dissolvedOxygen}
           unit="mg/L"
           icon="💨"
@@ -42,7 +42,7 @@ export default function DashboardPage() {
           status={latest.dissolvedOxygen < 5 ? "danger" : "normal"}
         />
         <MetricCard
-          label="Turbidity"
+          label="Мътност"
           value={latest.turbidity}
           unit="NTU"
           icon="🌫️"
@@ -50,14 +50,14 @@ export default function DashboardPage() {
           status={latest.turbidity > 4 ? "warning" : "normal"}
         />
         <MetricCard
-          label="Salinity"
+          label="Соленост"
           value={latest.salinity}
           unit="PSU"
           icon="🧂"
           trend="stable"
         />
         <MetricCard
-          label="Depth"
+          label="Дълбочина"
           value={latest.depth}
           unit="m"
           icon="📏"
@@ -69,7 +69,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-2">
           <div className="rounded-xl border border-card-border bg-card p-4">
             <h3 className="text-sm font-semibold text-muted uppercase tracking-wider mb-4">
-              Temperature &mdash; Last 24 Hours
+              Температура &mdash; Последни 24 часа
             </h3>
             <SensorChart
               readings={staticReadings}
@@ -103,7 +103,7 @@ export default function DashboardPage() {
                         : "bg-muted/10 text-muted"
                   }`}
                 >
-                  {robot.status}
+                  {robot.status === "online" ? "онлайн" : robot.status === "idle" ? "неактивен" : "офлайн"}
                 </span>
               </div>
               {reading && (

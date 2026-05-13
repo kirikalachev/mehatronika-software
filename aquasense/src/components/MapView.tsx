@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import type { SensorReading, Robot } from "@/lib/types"
 import { formatTime } from "@/lib/mock-data"
+import "leaflet/dist/leaflet.css"
 
 interface Props {
   readings: SensorReading[]
@@ -20,26 +21,30 @@ export default function MapView({ readings, robots }: Props) {
   const mapInstanceRef = useRef<any>(null)
 
   useEffect(() => {
+    let map: any
     let L: any
 
     const initMap = async () => {
       L = await import("leaflet")
 
-      if (!mapInstanceRef.current && mapRef.current) {
-        mapInstanceRef.current = L.map(mapRef.current, {
-          center: [44.16, 28.66],
-          zoom: 8,
-          zoomControl: true,
-          attributionControl: false,
-        })
+      if (!mapRef.current || mapInstanceRef.current) return
 
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-          subdomains: "abcd",
-        }).addTo(mapInstanceRef.current)
-      }
+      map = L.map(mapRef.current, {
+        center: [44.16, 28.66],
+        zoom: 8,
+        zoomControl: true,
+        attributionControl: false,
+      })
 
-      const map = mapInstanceRef.current
-      if (!map) return
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd",
+      }).addTo(map)
+
+      mapInstanceRef.current = map
+
+      setTimeout(() => {
+        map.invalidateSize()
+      }, 200)
 
       const customIcon = (color: string) =>
         L.divIcon({
@@ -55,10 +60,6 @@ export default function MapView({ readings, robots }: Props) {
           iconAnchor: [8, 8],
         })
 
-      const markers = Object.fromEntries(
-        robots.map((r) => [r.id, null as any])
-      )
-
       robots.forEach((robot) => {
         const latest = readings
           .filter((rd) => rd.robotId === robot.id)
@@ -70,24 +71,19 @@ export default function MapView({ readings, robots }: Props) {
 
         if (latest) {
           const color = getColor(latest.temperature)
-          if (markers[robot.id]) {
-            markers[robot.id].setLatLng([latest.latitude, latest.longitude])
-          } else {
-            const marker = L.marker([latest.latitude, latest.longitude], {
-              icon: customIcon(color),
-            }).addTo(map)
+          const marker = L.marker([latest.latitude, latest.longitude], {
+            icon: customIcon(color),
+          }).addTo(map)
 
-            marker.bindPopup(
-              `<div style="font-family:sans-serif;font-size:13px;color:#0b0f1a">
-                <strong>${robot.name}</strong><br/>
-                Temp: ${latest.temperature}°C<br/>
-                pH: ${latest.pH}<br/>
-                Depth: ${latest.depth}m<br/>
-                ${formatTime(latest.timestamp)}
-              </div>`
-            )
-            markers[robot.id] = marker
-          }
+          marker.bindPopup(
+            `<div style="font-family:sans-serif;font-size:13px;color:#0b0f1a">
+              <strong>${robot.name}</strong><br/>
+              Темп: ${latest.temperature}°C<br/>
+              pH: ${latest.pH}<br/>
+              Дълб: ${latest.depth}m<br/>
+              ${formatTime(latest.timestamp)}
+            </div>`
+          )
         }
       })
     }
@@ -104,7 +100,7 @@ export default function MapView({ readings, robots }: Props) {
 
   return (
     <div className="rounded-xl border border-card-border bg-card overflow-hidden">
-      <div ref={mapRef} className="h-[500px] w-full" />
+      <div ref={mapRef} className="h-[500px] w-full z-0" />
     </div>
   )
 }
